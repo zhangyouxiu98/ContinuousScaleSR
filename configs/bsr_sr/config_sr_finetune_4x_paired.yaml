@@ -1,0 +1,90 @@
+sf: 4
+model:
+  base_learning_rate: 2.0e-05
+  target: ldm.models.diffusion.ddpm.LatentDiffusion
+  params:
+    linear_start: 0.0015
+    linear_end: 0.0155
+    log_every_t: 100
+    timesteps: 1000
+    loss_type: l2
+    first_stage_key: image
+    cond_stage_key: LR_image
+    image_size: 128
+    channels: 3
+    concat_mode: true
+    cond_stage_trainable: false
+    ckpt_path: models/ldm/ldmsr4x_finetune_119.ckpt
+    ignore_keys: [jpeger, queue_lr, queue_gt, queue_ptr]
+    unet_config:
+      target: ldm.modules.diffusionmodules.openaimodel.UNetModel
+      params:
+        image_size: 128
+        in_channels: 6
+        out_channels: 3
+        model_channels: 160
+        attention_resolutions: [16, 8]
+        num_res_blocks: 2
+        channel_mult: [1, 2, 2, 4]
+        num_head_channels: 32
+    first_stage_config:
+      target: ldm.models.autoencoder.VQModelInterface
+      params:
+        embed_dim: 3
+        n_embed: 8192
+        monitor: val/rec_loss
+        ckpt_path: checkpoints/vqgan_finetune/vq-f4-finetuned_best.ckpt
+        ddconfig:
+          double_z: false
+          z_channels: 3
+          resolution: 256
+          in_channels: 3
+          out_ch: 3
+          ch: 128
+          ch_mult: [1, 2, 4]
+          num_res_blocks: 2
+          attn_resolutions: []
+          dropout: 0.0
+        lossconfig:
+          target: torch.nn.Identity
+    cond_stage_config:
+      target: torch.nn.Identity
+
+data:
+  target: main.DataModuleFromConfig
+  params:
+    batch_size: 4
+    num_workers: 0
+    wrap: false
+    train:
+      target: ldm.data.sr_dataset.PairedSRDataset
+      params:
+        gt_dir: E:/zjl/SR/data_4/HR/
+        lq_dir: E:/zjl/SR/data_4/LR/
+        split: train
+        val_ratio: 0.1
+        image_type: jpg
+    validation:
+      target: ldm.data.sr_dataset.PairedSRDataset
+      params:
+        gt_dir: E:/zjl/SR/data_4/HR/
+        lq_dir: E:/zjl/SR/data_4/LR/
+        split: val
+        val_ratio: 0.1
+        image_type: jpg
+
+lightning:
+  modelcheckpoint:
+    params:
+      every_n_train_steps: 2000
+  callbacks:
+    image_logger:
+      target: main.ImageLogger
+      params:
+        batch_frequency: 2000
+        max_images: 4
+        increase_log_steps: False
+  trainer:
+    benchmark: True
+    max_steps: 100000
+    accumulate_grad_batches: 1

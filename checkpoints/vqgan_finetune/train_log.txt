@@ -1,0 +1,104 @@
+
+加载 VQ-VAE: models/first_stage_models/model.ckpt
+可训练: 32,960,771 / 55,322,782 (59.6%)
+
+训练集: E:/zjl/SR/data_4/HR
+验证集: E:/zjl/SR/data_4/test/HR
+训练: 3117 images, 779 batches
+验证: 88 images, 22 batches
+Config: {'vqgan_ckpt': 'models/first_stage_models/model.ckpt', 'train_dir': 'E:/zjl/SR/data_4/HR', 'val_dir': 'E:/zjl/SR/data_4/test/HR', 'output_dir': 'checkpoints/vqgan_finetune', 'image_size': 256, 'batch_size': 4, 'epochs': 50, 'lr': 0.0001, 'warmup_epochs': 2, 'perceptual_weight': 0.1, 'save_every': 5, 'num_workers': 0, 'no_amp': False, 'use_amp': True}
+
+============================================================
+开始微调 VQ-VAE Decoder
+============================================================
+初始 PSNR: 18.7752 dB, L1: 0.177603
+Epoch 1/50 | L1=0.153666 Perc=0.168619 Loss=0.170528
+  Val PSNR=20.4210 dB, L1=0.148254  *** BEST ***
+保存最佳模型: PSNR=20.42 dB
+Epoch 2/50 | L1=0.149200 Perc=0.161595 Loss=0.165359
+  Val PSNR=20.4799 dB, L1=0.146968  *** BEST ***
+保存最佳模型: PSNR=20.48 dB
+Epoch 3/50 | L1=0.148035 Perc=0.157583 Loss=0.163793
+  Val PSNR=20.4734 dB, L1=0.146450
+Epoch 4/50 | L1=0.147377 Perc=0.154470 Loss=0.162824
+  Val PSNR=20.5031 dB, L1=0.146565  *** BEST ***
+保存最佳模型: PSNR=20.50 dB
+Epoch 5/50 | L1=0.146627 Perc=0.151598 Loss=0.161787
+  Val PSNR=20.5340 dB, L1=0.145624  *** BEST ***
+保存最佳模型: PSNR=20.53 dB
+Epoch 6/50 | L1=0.146150 Perc=0.149457 Loss=0.161096
+  Val PSNR=20.5160 dB, L1=0.145874
+Epoch 7/50 | L1=0.145712 Perc=0.147196 Loss=0.160432
+  Val PSNR=20.5351 dB, L1=0.145437  *** BEST ***
+保存最佳模型: PSNR=20.54 dB
+Epoch 8/50 | L1=0.145259 Perc=0.145291 Loss=0.159789
+  Val PSNR=20.5410 dB, L1=0.145539  *** BEST ***
+保存最佳模型: PSNR=20.54 dB
+Epoch 9/50 | L1=0.144876 Perc=0.143437 Loss=0.159220
+  Val PSNR=20.5464 dB, L1=0.145386  *** BEST ***
+保存最佳模型: PSNR=20.55 dB
+Epoch 10/50 | L1=0.144589 Perc=0.141821 Loss=0.158772
+  Val PSNR=20.5482 dB, L1=0.145373  *** BEST ***
+保存最佳模型: PSNR=20.55 dB
+Epoch 11/50 | L1=0.144076 Perc=0.140022 Loss=0.158079
+  Val PSNR=20.5284 dB, L1=0.145510
+Epoch 12/50 | L1=0.143830 Perc=0.138605 Loss=0.157691
+  Val PSNR=20.5321 dB, L1=0.145439
+Epoch 13/50 | L1=0.143350 Perc=0.136837 Loss=0.157034
+  Val PSNR=20.5035 dB, L1=0.145694
+Epoch 14/50 | L1=0.143030 Perc=0.135541 Loss=0.156584
+  Val PSNR=20.5372 dB, L1=0.145457
+Epoch 15/50 | L1=0.142606 Perc=0.134078 Loss=0.156013
+  Val PSNR=20.5250 dB, L1=0.145645
+Epoch 16/50 | L1=0.142177 Perc=0.132744 Loss=0.155452
+  Val PSNR=20.5186 dB, L1=0.145721
+Epoch 17/50 | L1=0.141849 Perc=0.131492 Loss=0.154999
+  Val PSNR=20.4912 dB, L1=0.146033
+Epoch 18/50 | L1=0.141418 Perc=0.130284 Loss=0.154446
+  Val PSNR=20.4770 dB, L1=0.146427
+Epoch 19/50 | L1=0.141046 Perc=0.129104 Loss=0.153956
+  Val PSNR=20.4922 dB, L1=0.146170
+Epoch 20/50 | L1=0.140615 Perc=0.128011 Loss=0.153416
+  Val PSNR=20.4771 dB, L1=0.146363
+Epoch 21/50 | L1=0.140217 Perc=0.126886 Loss=0.152906
+  Val PSNR=20.4654 dB, L1=0.146573
+Epoch 22/50 | L1=0.139837 Perc=0.125902 Loss=0.152427
+  Val PSNR=20.4388 dB, L1=0.146838
+Epoch 23/50 | L1=0.139421 Perc=0.124856 Loss=0.151907
+  Val PSNR=20.4279 dB, L1=0.147046
+Epoch 24/50 | L1=0.139074 Perc=0.123994 Loss=0.151473
+  Val PSNR=20.4315 dB, L1=0.147073
+Epoch 25/50 | L1=0.138652 Perc=0.123038 Loss=0.150956
+  Val PSNR=20.4041 dB, L1=0.147359
+Epoch 26/50 | L1=0.138268 Perc=0.122164 Loss=0.150484
+  Val PSNR=20.3848 dB, L1=0.147623
+Epoch 27/50 | L1=0.137930 Perc=0.121371 Loss=0.150067
+  Val PSNR=20.3940 dB, L1=0.147651
+Epoch 28/50 | L1=0.137610 Perc=0.120634 Loss=0.149673
+  Val PSNR=20.3721 dB, L1=0.147983
+Epoch 29/50 | L1=0.137246 Perc=0.119833 Loss=0.149230
+  Val PSNR=20.3741 dB, L1=0.147954
+Epoch 30/50 | L1=0.136923 Perc=0.119136 Loss=0.148837
+  Val PSNR=20.3600 dB, L1=0.148130
+Epoch 31/50 | L1=0.136612 Perc=0.118452 Loss=0.148457
+  Val PSNR=20.3554 dB, L1=0.148272
+Epoch 32/50 | L1=0.136338 Perc=0.117836 Loss=0.148122
+  Val PSNR=20.3424 dB, L1=0.148445
+Epoch 33/50 | L1=0.136081 Perc=0.117264 Loss=0.147808
+  Val PSNR=20.3183 dB, L1=0.148658
+Epoch 34/50 | L1=0.135811 Perc=0.116694 Loss=0.147480
+  Val PSNR=20.3100 dB, L1=0.148873
+Epoch 35/50 | L1=0.135582 Perc=0.116174 Loss=0.147199
+  Val PSNR=20.3068 dB, L1=0.148881
+Epoch 36/50 | L1=0.135356 Perc=0.115696 Loss=0.146926
+  Val PSNR=20.3051 dB, L1=0.148998
+Epoch 37/50 | L1=0.135152 Perc=0.115243 Loss=0.146676
+  Val PSNR=20.2990 dB, L1=0.149084
+Epoch 38/50 | L1=0.134974 Perc=0.114844 Loss=0.146459
+  Val PSNR=20.2920 dB, L1=0.149209
+Epoch 39/50 | L1=0.134807 Perc=0.114464 Loss=0.146254
+  Val PSNR=20.2804 dB, L1=0.149362
+Epoch 40/50 | L1=0.134673 Perc=0.114141 Loss=0.146087
+  Val PSNR=20.2794 dB, L1=0.149431
+Epoch 41/50 | L1=0.134538 Perc=0.113844 Loss=0.145922
+  Val PSNR=20.2721 dB, L1=0.149484
