@@ -128,3 +128,5 @@ venv.bak/
 .mypy_cache/
 
 outputs/
+*.ckpt
+checkpoints/
